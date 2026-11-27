@@ -440,9 +440,10 @@
     if (document.hidden && game.state === 'playing') game.pause();
   });
 
-  // 阻止移动端双击缩放与长按选中，避免误触打断操作
+  // 连点画布时阻止双击缩放，菜单和 HUD 按钮保留正常点击。
   let lastTouchEnd = 0;
   document.addEventListener('touchend', (e) => {
+    if (e.target !== canvas) return;
     const now = Date.now();
     if (now - lastTouchEnd <= 320) e.preventDefault();
     lastTouchEnd = now;

@@ -4,19 +4,11 @@ const { spawn } = require('child_process');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { createGameServer, listenGameServer } = require('./test-server');
 
-const ROOT = path.resolve(__dirname, '..');
 const PORT = 8741;
 const OUT = path.resolve(__dirname, 'out');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
-
-const server = http.createServer((req, res) => {
-  const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
-  const file = path.join(ROOT, rel);
-  if (!fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'text/plain' });
-  fs.createReadStream(file).pipe(res);
-});
+const server = createGameServer();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,7 +59,7 @@ const PROBE = `(() => ({
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  await new Promise((r) => server.listen(PORT, r));
+  await listenGameServer(server, PORT);
 
   const userDataDir = path.join(OUT, 'browser-profile-diag');
   fs.rmSync(userDataDir, { recursive: true, force: true });

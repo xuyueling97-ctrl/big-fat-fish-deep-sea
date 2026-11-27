@@ -704,12 +704,15 @@ body.is-rotated #app {
   left: 0;
   width: 100vh;
   height: 100vw;
+  /* 浏览器工具栏展开时，仍以实际可见的视口为准。 */
+  width: 100dvh;
+  height: 100dvw;
   transform: rotate(90deg) translateY(-100%);
   transform-origin: top left;
   overflow: hidden;
 }
 
-/* 旋转后舞台的逻辑尺寸是「宽 = 100vh、高 = 100vw」，
+/* 旋转后舞台的逻辑尺寸是「宽 = 100dvh、高 = 100dvw」，
    但媒体查询仍按物理视口（竖屏）求值，横屏矮屏那套规则不会命中。
    这里按旋转后的实际尺寸补一遍，否则摇杆会退回 136px 并压住成长面板。 */
 body.is-rotated .meter {
